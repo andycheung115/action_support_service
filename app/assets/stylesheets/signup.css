@@ -1,0 +1,64 @@
+/* app/assets/stylesheets/signup.css */
+
+
+/* サインアップフォームのスタイル */
+.signup-form {
+  background-color: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  width: 350px;
+}
+
+/* 入力欄のスタイル */
+.signup-form input {
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 6px;
+  .signup-form {
+  background-color: white;
+  padding: 40px;
+  border-radius: 15px;
+  width: 350px;
+}
+.signup-form input {
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  box-sizing: border-box;
+}
+.signup-form input[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+/* ボタンのスタイル */
+.signup-form input[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.signup-form input[type="submit"]:hover {
+  background-color: #1976D2;
+}

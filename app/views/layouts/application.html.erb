@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Action Support Service" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body>
+   <header>
+   <h1><%= link_to "Action Support Service", tweets_path, style: "color: inherit; text-decoration: none;" %></h1>
+  <div class="header-list">
+    <ul>
+      <li><%= link_to "投稿一覧", tweets_path %></li>
+      <li><%= link_to "新規投稿", new_tweet_path %></li>
+
+      <% if user_signed_in? %>
+      <li><%= link_to "マイページ", user_path(current_user.id) %></li>  
+      <li><%= button_to 'ログアウト', destroy_user_session_path, method: :delete %></li>
+      <% else %>
+        <li><%= link_to "新規登録", new_user_registration_path %></li>
+        <li><%= link_to "ログイン", new_user_session_path %></li>
+      <% end %>
+    </ul>
+  </div>
+</header>
+    <main>
+    <%= yield %>
+    </main>
+  </body>
+</html>

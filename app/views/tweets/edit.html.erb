@@ -1,0 +1,36 @@
+<div class="signup-form" style="width: 100%; max-width: 750px; margin: 30px auto; padding: 50px; text-align: left;">
+  <h2 style="text-align: center; margin-bottom: 40px; color: #333;">投稿を編集</h2>
+
+  <%= form_with(model: @tweet, local: true) do |f| %>
+    
+    <div style="margin-bottom: 25px;">
+      <%= f.label :first_step, "最初の一歩", style: "font-weight: bold; color: #239123; display: block; margin-bottom: 8px;" %>
+      <%= f.text_field :first_step, style: "width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px;" %>
+    </div>
+
+    <div style="margin-bottom: 25px;">
+      <%= f.label :reason, "理由・背景", style: "font-weight: bold; color: #666; display: block; margin-bottom: 8px;" %>
+      <%= f.text_area :reason, rows: 5, style: "width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px;" %>
+    </div>
+
+    <div style="margin-bottom: 35px;">
+      <label style="font-weight: bold; color: #666; display: block; margin-bottom: 15px;">タグを編集</label>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;">
+        <%= f.collection_check_boxes(:tag_ids, Tag.all, :id, :name) do |b| %>
+          <label style="font-size: 13px; background: #f5f5f5; padding: 10px 5px; border-radius: 8px; display: flex; flex-direction: row; align-items: center; justify-content: center; cursor: pointer; border: 1px solid #ddd; transition: 0.2s; white-space: nowrap;">
+            <%= b.check_box(style: "width: auto; margin: 0 5px 0 0; cursor: pointer; box-shadow: none;") %>
+            <span style="font-weight: bold; color: #444;"><%= b.text %></span>
+          </label>
+        <% end %>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+      <%= f.submit "更新する", style: "padding: 12px 50px; background-color: #239123; color: white; border: none; border-radius: 30px; cursor: pointer; font-size: 16px; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" %>
+    </div>
+  <% end %>
+
+  <div style="text-align: center; margin-top: 25px; border-top: 1px solid #eee; padding-top: 20px;">
+    <%= link_to "編集せずに詳細に戻る", tweet_path(@tweet), style: "color: #888; text-decoration: none; font-size: 14px;" %>
+  </div>
+</div>

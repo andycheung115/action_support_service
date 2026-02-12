@@ -1,0 +1,121 @@
+/*
+ * This is a manifest file that'll be compiled into application.css, which will include all the files
+ * listed below.
+ *
+ * Any CSS (and SCSS, if configured) file within this directory, lib/assets/stylesheets, or any plugin's
+ * vendor/assets/stylesheets directory can be referenced here using a relative path.
+ *
+ * You're free to add application-wide styles to this file and they'll appear at the bottom of the
+ * compiled file so the styles you add here take precedence over styles defined in any other CSS
+ * files in this directory. Styles in this file should be added after the last require_* statement.
+ * It is generally better to create a new file per style scope.
+ *
+ *= require_tree .
+ *= require_self
+ */
+
+/* --- 全体の基本設定 --- */
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box; /* パディングを含めたサイズ計算にする */
+}
+
+body {
+  font-family: "Hiragino Kaku Gothic Pro", "ヒラギノ角ゴ Pro W3", "メイリオ",
+    Meiryo, "ＭＳ Ｐゴシック", sans-serif;
+  background-color: rgb(123, 235, 123);
+  text-align: center;
+  font-size: 16px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;     /* 箱を真ん中に寄せる */
+  min-height: 100vh;
+  margin: 0;
+  justify-content: flex-start; /* 上から順に並べる */
+}
+
+/* --- ヘッダー（緑のバー） --- */
+header {
+  display: flex !important;
+  justify-content: center; 
+  align-items: center;
+  height: 100px;
+  background-color: rgb(35, 145, 35);
+  width: 100%; 
+  margin-bottom: 50px; /* 下のコンテンツとの隙間 */
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between; /* これで両端に分かれます */
+  align-items: center;
+  width: 95%;           /* 画面の端まで使い切るように広げる */
+  max-width: 1000px;    /* 広がりすぎないように上限を設定（お好みで） */
+}
+
+header h1 {
+  margin: 0; 
+  font-size: 28px;      /* 36pxだと少し大きいので調整 */
+  color: white;         /* 読みやすく白に変更 */
+  white-space: nowrap;
+  flex-shrink: 0;       /* 文字が潰れないように固定 */
+}
+
+header ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  align-items: center;
+  gap: 15px;
+}
+
+header li {
+  margin-left: 20px;    /* メニュー同士の間隔を調整 */
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+header a, header button {
+  color: white;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* --- メインコンテンツの白い箱（共通） --- */
+.signup-form {
+  background-color: white;
+  padding: 40px;
+  border-radius: 15px;
+  width: 95%;          /* スマホ対応 */
+  max-width: 500px;    /* デスクトップでの最大幅 */
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+}
+
+.signup-form input {
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.signup-form input[type="submit"] {
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.signup-form input[type="submit"]:hover {
+  background-color: #1976D2;
+}
+
+/* --- 不要になった古いクラスは削除しました --- */

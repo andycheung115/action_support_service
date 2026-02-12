@@ -1,0 +1,47 @@
+<div class="signup-form" style="width: 100%; max-width: 500px; text-align: left; margin-bottom: 30px;">
+  <h2 style="text-align: center; margin-bottom: 25px;">マイページ</h2>
+  
+  <div style="background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #eee;">
+    <p style="font-size: 12px; color: #666; margin-bottom: 5px;">メールアドレス</p>
+    <p style="font-size: 16px; font-weight: bold; color: #333;"><%= @user.email %></p>
+  </div>
+
+  <div style="margin-bottom: 30px; padding: 0 5px;">
+    <p style="font-size: 14px; font-weight: bold; color: #555; margin-bottom: 12px;">📊 タグ別投稿数</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      <% Tag.all.each do |tag| %>
+        <div style="background: white; border: 1px solid #e0e0e0; padding: 4px 12px; border-radius: 20px; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+          <span style="color: #239123; font-weight: bold;">#<%= tag.name %></span>
+          <span style="margin-left: 6px; background: #239123; color: white; padding: 1px 7px; border-radius: 10px; font-size: 11px;">
+            <%= tag.tweets.count %>
+          </span>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <h3 style="font-size: 16px; border-bottom: 2px solid #239123; padding-bottom: 5px; margin-bottom: 15px;">
+    自分の「一歩」一覧
+  </h3>
+
+  <div class="user-posts">
+    <% if @user.tweets.any? %>
+      <% @user.tweets.each do |t| %>
+        <div style="border-bottom: 1px solid #eee; padding: 10px 0;">
+          <p style="font-size: 14px; font-weight: bold; color: #239123; margin-bottom: 5px;"><%= t.first_step %></p>
+          <div style="font-size: 12px; color: #999; display: flex; justify-content: space-between; align-items: center;">
+            <span><%= t.created_at.strftime("%Y/%m/%d") %></span>
+            <%= link_to "詳細へ", tweet_path(t.id), style: "text-decoration: none; color: #2196F3;" %>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <p style="font-size: 14px; color: #999; text-align: center; padding: 20px 0;">まだ投稿がありません</p>
+    <% end %>
+  </div>
+
+  <div style="margin-top: 30px; text-align: center; display: flex; justify-content: center; gap: 20px;">
+    <%= link_to "プロフィール編集", edit_user_registration_path, style: "font-size: 13px; color: #2196F3;" %>
+    <%= link_to "一覧に戻る", tweets_path, style: "font-size: 13px; color: #666;" %>
+  </div>
+</div>

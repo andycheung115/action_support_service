@@ -1,0 +1,47 @@
+<div class="signup-form" style="width: 100%; max-width: 500px; text-align: left; margin-bottom: 30px;">
+  <h2 style="text-align: center; margin-bottom: 25px;">マイページ</h2>
+  
+  <div style="background: #f9f9f9; padding: 20px; border-radius: 10px; margin-bottom: 25px; border: 1px solid #eee;">
+    <p style="font-size: 12px; color: #888; margin-bottom: 5px;">アカウント</p>
+    <p style="font-size: 16px; font-weight: bold; color: #333;"><%= @user.email %></p>
+  </div>
+
+  <div style="margin-bottom: 30px; padding: 0 10px;">
+    <p style="font-size: 14px; font-weight: bold; color: #555; margin-bottom: 12px; display: flex; align-items: center;">
+      <span style="margin-right: 5px;">📊</span> 全体のタグ利用状況
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      <% Tag.all.each do |tag| %>
+        <div style="background: white; border: 1px solid #e0e0e0; padding: 4px 12px; border-radius: 20px; font-size: 12px; display: flex; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+          <span style="color: #239123; font-weight: bold;">#<%= tag.name %></span>
+          <span style="margin-left: 6px; background: #239123; color: white; padding: 2px 6px; border-radius: 10px; font-size: 10px;">
+            <%= tag.tweets.count %>
+          </span>
+        </div>
+      <% end %>
+    </div>
+  </div>
+  <h3 style="font-size: 16px; border-left: 4px solid #239123; padding-left: 10px; margin-bottom: 15px; color: #333;">
+    自分の「最初の一歩」
+  </h3>
+
+  <div class="user-posts">
+    <% if @user.tweets.any? %>
+      <% @user.tweets.each do |t| %>
+        <div style="border-bottom: 1px solid #eee; padding: 15px 0; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <p style="font-size: 15px; font-weight: bold; color: #239123; margin-bottom: 5px;"><%= t.first_step %></p>
+            <p style="font-size: 12px; color: #999;"><%= t.created_at.strftime("%Y/%m/%d") %></p>
+          </div>
+          <%= link_to "詳細", tweet_path(t.id), style: "font-size: 13px; color: #2196F3; text-decoration: none;" %>
+        </div>
+      <% end %>
+    <% else %>
+      <p style="font-size: 14px; color: #999; text-align: center; margin-top: 20px;">まだ投稿がありません</p>
+    <% end %>
+  </div>
+
+  <div style="margin-top: 40px; text-align: center; border-top: 1px solid #eee; padding-top: 20px;">
+    <%= link_to "投稿一覧に戻る", tweets_path, style: "font-size: 14px; color: #666;" %>
+  </div>
+</div>

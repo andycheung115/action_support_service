@@ -1,0 +1,68 @@
+<div class="signup-form" style="width: 100%; max-width: 750px; text-align: left; margin: 30px auto; padding: 50px;">
+  <h2 style="text-align: center; margin-bottom: 40px; color: #333;">Tweet詳細</h2>
+
+  <div class="tweet-detail-main">
+    <div style="margin-bottom: 35px; padding-left: 0;">
+      <p style="font-weight: bold; color: #239123; margin-bottom: 8px; font-size: 14px; letter-spacing: 0.05em;">【最初の一歩】</p>
+      <p style="font-size: 22px; font-weight: bold; line-height: 1.5; color: #222; word-break: break-all; margin-left: -2px;"><%= @tweet.first_step %></p>
+    </div>
+    
+    <div style="padding: 0 0 30px 0;">
+      <p style="font-weight: bold; color: #666; margin-bottom: 8px; font-size: 13px;">【理由・背景】</p>
+      <p style="font-size: 16px; line-height: 1.7; color: #444; white-space: pre-wrap;"><%= @tweet.reason %></p>
+    </div>
+
+    <div class="tags" style="margin-bottom: 35px; padding-left: 0;">
+      <% @tweet.tags.each do |tag| %>
+        <span style="color: #239123; background: #e8f5e9; padding: 5px 12px; border-radius: 20px; font-size: 12px; margin-right: 8px; border: 1px solid #c8e6c9;">
+          #<%= tag.name %>
+        </span>
+      <% end %>
+    </div>
+
+    <div style="border-top: 1px solid #eee; padding: 25px 0; margin-bottom: 25px;">
+      <% if user_signed_in? %>
+        <% if current_user.already_liked?(@tweet) %>
+          <%= link_to tweet_like_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :delete }, style: "text-decoration: none; display: flex; align-items: center;" do %>
+            <span style="font-size: 22px; margin-right: 10px;">❤️</span>
+            <span style="font-size: 17px; color: #333; font-weight: bold;"><%= @tweet.likes.count %></span>
+            <span style="font-size: 11px; color: #999; margin-left: 10px;">(いいねを取り消す)</span>
+          <% end %>
+        <% else %>
+          <%= link_to tweet_likes_path(tweet_id: @tweet.id), data: { turbo_method: :post }, style: "text-decoration: none; display: flex; align-items: center;" do %>
+            <span style="font-size: 22px; margin-right: 10px;">♡</span>
+            <span style="font-size: 17px; color: #333; font-weight: bold;"><%= @tweet.likes.count %></span>
+            <span style="font-size: 11px; color: #999; margin-left: 10px;">(いいね！)</span>
+          <% end %>
+        <% end %>
+      <% else %>
+        <div style="display: flex; align-items: center;">
+          <span style="font-size: 22px; margin-right: 10px;">❤️</span>
+          <span style="font-size: 17px; color: #333; font-weight: bold;"><%= @tweet.likes.count %></span>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="liked-users" style="background: #fafafa; padding: 20px; border-radius: 12px; border: 1px solid #eee;">
+    <p style="font-size: 13px; font-weight: bold; margin-bottom: 15px; color: #777;">📊 いいねしたユーザー</p>
+    <ul style="list-style: none; padding: 0; font-size: 13px;">
+      <% if @tweet.liked_users.any? %>
+        <% @tweet.liked_users.each do |user| %>
+          <li style="margin-bottom: 6px; color: #666; padding-left: 8px; border-left: 2px solid #ddd;">
+             <%= user.email %>
+          </li>
+        <% end %>
+      <% else %>
+        <li style="color: #bbb; font-style: italic;">まだいいねはありません</li>
+      <% end %>
+    </ul>
+  </div>
+
+  <div style="margin-top: 40px; text-align: center; border-top: 1px solid #eee; padding-top: 30px; display: flex; justify-content: center; gap: 40px;">
+    <%= link_to "一覧に戻る", tweets_path, style: "font-size: 14px; color: #888; text-decoration: none;" %>
+    <% if user_signed_in? && current_user.id == @tweet.user_id %>
+      <%= link_to "編集する", edit_tweet_path(@tweet.id), style: "font-size: 14px; color: #2196F3; font-weight: bold; text-decoration: none;" %>
+    <% end %>
+  </div>
+</div>

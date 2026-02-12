@@ -1,0 +1,37 @@
+<div class="signup-form">
+  <h2 style="text-align: center; margin-bottom: 30px;">新規投稿</h2>
+
+  <%= form_for @tweet do |f| %>
+    <div class="field">
+      <%= f.label :first_step, "最初の一歩" %><br />
+      <%= f.text_field :first_step, placeholder: "例：スクワットを1回する", style: "width: 100%;" %>
+    </div>  
+
+    <div class="field" style="margin-top: 20px;">
+      <%= f.label :reason, "理由" %><br />
+      <%= f.text_field :reason, placeholder: "例：健康のため", style: "width: 100%;" %>
+    </div>
+
+    <div class="form-group" style="margin-top: 25px;">
+      <p style="font-weight: bold; font-size: 14px; margin-bottom: 10px;">タグを選択</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <%= f.collection_check_boxes(:tag_ids, Tag.all, :id, :name) do |tag| %>
+          <div class="form-check" style="background: #f9f9f9; padding: 5px 10px; border-radius: 5px; border: 1px solid #ddd;">
+            <%= tag.label class: 'form-check-label' do %>
+              <%= tag.check_box class: 'form-check-input' %>
+              <span style="font-size: 13px;"><%= tag.text %></span>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="actions" style="text-align: center; margin-top: 30px;">
+      <%= f.submit "投稿する", style: "width: 100%; padding: 12px;" %>
+    </div>
+  <% end %>
+
+  <div style="margin-top: 20px; text-align: center; border-top: 1px solid #eee; padding-top: 15px;">
+    <%= link_to "Tweet一覧に戻る", tweets_path, style: "font-size: 14px; color: #666;" %>
+  </div>
+</div>

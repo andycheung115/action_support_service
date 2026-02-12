@@ -1,0 +1,30 @@
+<div class="signup-form">
+  <h2 style="text-align: center; margin-bottom: 30px;">Action Support Service ログイン</h2>
+
+  <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+    <div class="field">
+      <%= f.label :email, "メールアドレス" %><br />
+      <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+    </div>
+
+    <div class="field" style="margin-top: 15px;">
+      <%= f.label :password, "パスワード" %><br />
+      <%= f.password_field :password, autocomplete: "current-password" %>
+    </div>
+
+    <% if devise_mapping.rememberable? %>
+      <div class="field" style="font-size: 13px; margin-top: 10px;">
+        <%= f.check_box :remember_me %>
+        <%= f.label :remember_me, "ログイン状態を保持する" %>
+      </div>
+    <% end %>
+
+    <div class="actions" style="text-align: center; margin-top: 30px;">
+      <%= f.submit "ログイン", style: "padding: 10px 40px; cursor: pointer;" %>
+    </div>
+  <% end %>
+
+  <div style="margin-top: 20px; text-align: center; border-top: 1px solid #eee; padding-top: 15px;">
+    <%= render "users/shared/links" %>
+  </div>
+</div>
